@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBTI撸货人格测试</title>
+  <style>
+    body {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 0 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #2563eb;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    .question {
+      margin: 25px 0;
+      padding: 18px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+    }
+    .question p {
+      margin: 0 0 12px 0;
+      font-weight: 500;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    label:hover {
+      background: #e2e8f0;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      cursor: pointer;
+      margin: 40px 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    }
+    .result {
+      display: none;
+      margin: 40px 0;
+      padding: 25px;
+      border-radius: 12px;
+      background: #f0f9ff;
+      border: 2px solid #2563eb;
+    }
+    .result h2 {
+      margin-top: 0;
+      color: #2563eb;
+      text-align: center;
+    }
+    .result-type {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin: 15px 0;
+      color: #1e40af;
+    }
+    .result-match {
+      text-align: center;
+      font-size: 16px;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+    .result-desc {
+      background: white;
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+    .dimensions {
+      background: white;
+      padding: 18px;
+      border-radius: 8px;
+    }
+    .dimensions h4 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #2563eb;
+    }
+    .dimension-item {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dimension-name {
+      width: 100px;
+      font-size: 14px;
+    }
+    .dimension-bar {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .dimension-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    .author-info {
+      margin-top: 60px;
+      padding-top: 25px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.8;
+    }
+    .author-info a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #dbeafe;
+      transition: background 0.2s, color 0.2s;
+    }
+    .author-info a:hover {
+      background: #2563eb;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>SBTI撸货人格测试</h1>
+  <div class="intro">
+    <p>MBTI已经过时，SBTI来了。</p>
+    <p>全选完才会放行。世界已经够乱了，起码把题做完整。</p>
+  </div>
+
+  <!-- 15道撸货主题题目 -->
+  <div class="question">
+    <p>1. 看到群里发的线报，你的第一反应是？</p>
+    <label><input type="radio" name="q1" value="A"> 不管赚多赚少，先冲了再说</label>
+    <label><input type="radio" name="q1" value="B"> 先算利润、看风险，觉得稳才上</label>
+  </div>
+
+  <div class="question">
+    <p>2. 撸到的货你一般怎么处理？</p>
+    <label><input type="radio" name="q2" value="A"> 立刻找渠道出，落袋为安</label>
+    <label><input type="radio" name="q2" value="B"> 囤着等涨价，搏一搏单车变摩托</label>
+  </div>
+
+  <div class="question">
+    <p>3. 遇到需要抢的茅台/纪念币，你会？</p>
+    <label><input type="radio" name="q3" value="A"> 定好闹钟，科技手动一起上</label>
+    <label><input type="radio" name="q3" value="B"> 随缘抢，抢不到就算了</label>
+  </div>
+
+  <div class="question">
+    <p>4. 看到"科技车费3块"，你会？</p>
+    <label><input type="radio" name="q4" value="A"> 果断上车，万一赚了呢</label>
+    <label><input type="radio" name="q4" value="B"> 先观望，看别人反馈再说</label>
+  </div>
+
+  <div class="question">
+    <p>5. 撸货赚了500块，你会？</p>
+    <label><input type="radio" name="q5" value="A"> 继续投入，扩大战果</label>
+    <label><input type="radio" name="q5" value="B"> 提现吃顿好的，奖励自己</label>
+  </div>
+
+  <div class="question">
+    <p>6. 遇到"跳激活""砍单"这种翻车情况，你会？</p>
+    <label><input type="radio" name="q6" value="A"> 积极维权，死磕到底</label>
+    <label><input type="radio" name="q6" value="B"> 自认倒霉，下次注意</label>
+  </div>
+
+  <div class="question">
+    <p>7. 对于新出的纪念币/钞，你会？</p>
+    <label><input type="radio" name="q7" value="A"> 第一时间研究预约渠道和规则</label>
+    <label><input type="radio" name="q7" value="B"> 等热度起来了再看情况</label>
+  </div>
+
+  <div class="question">
+    <p>8. 你更倾向于哪种撸货方式？</p>
+    <label><input type="radio" name="q8" value="A"> 薄利多销，积少成多</label>
+    <label><input type="radio" name="q8" value="B"> 三年不开张，开张吃三年</label>
+  </div>
+
+  <div class="question">
+    <p>9. 看到群里说"某平台有漏洞"，你会？</p>
+    <label><input type="radio" name="q9" value="A"> 赶紧冲，晚了就没了</label>
+    <label><input type="radio" name="q9" value="B"> 先确认是不是套路，再决定</label>
+  </div>
+
+  <div class="question">
+    <p>10. 你撸货的主要目的是？</p>
+    <label><input type="radio" name="q10" value="A"> 赚大钱，实现财务自由</label>
+    <label><input type="radio" name="q10" value="B"> 赚点零花钱，改善生活</label>
+  </div>
+
+  <div class="question">
+    <p>11. 遇到需要拉人头的活动，你会？</p>
+    <label><input type="radio" name="q11" value="A"> 疯狂拉人，不放过任何机会</label>
+    <label><input type="radio" name="q11" value="B"> 只拉熟悉的朋友，不好意思麻烦别人</label>
+  </div>
+
+  <div class="question">
+    <p>12. 对于"期货""闷包"这种玩法，你会？</p>
+    <label><input type="radio" name="q12" value="A"> 勇敢尝试，高风险高回报</label>
+    <label><input type="radio" name="q12" value="B"> 只玩现货，稳一点好</label>
+  </div>
+
+  <div class="question">
+    <p>13. 你会花时间研究各种平台的规则和算法吗？</p>
+    <label><input type="radio" name="q13" value="A"> 会，知己知彼才能百战百胜</label>
+    <label><input type="radio" name="q13" value="B"> 不会，跟着线报走就行</label>
+  </div>
+
+  <div class="question">
+    <p>14. 撸货占用了你很多时间，你会？</p>
+    <label><input type="radio" name="q14" value="A"> 乐在其中，觉得很有意思</label>
+    <label><input type="radio" name="q14" value="B"> 偶尔会觉得累，想休息一下</label>
+  </div>
+
+  <div class="question">
+    <p>15. 你会把撸货的经验分享给别人吗？</p>
+    <label><input type="radio" name="q15" value="A"> 会，大家一起赚钱才开心</label>
+    <label><input type="radio" name="q15" value="B"> 不会，知道的人多了自己就赚不到了</label>
+  </div>
+
+  <button onclick="calculateResult()">查看我的撸货人格</button>
+
+  <!-- 结果区域（已完善） -->
+  <div class="result" id="result">
+    <h2>怎么样，被我拿捏了吧？</h2>
+    <div class="result-type" id="type"></div>
+    <div class="result-match">匹配度：<span id="match"></span>%</div>
+    
+    <div class="result-desc">
+      <h4>人格解读</h4>
+      <p id="desc"></p>
+    </div>
+
+    <div class="dimensions">
+      <h4>十五维度评分</h4>
+      <div id="dimensions-container"></div>
+    </div>
+  </div>
+
+  <!-- 作者信息区域 -->
+  <div class="author-info">
+    <p>本测试首发于公众号 <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyNTYzNTM5MQ==&action=getalbum&album_id=3847810399784779778&scene=126#wechat_redirect" target="_blank">杰哥撸货线报</a></p>
+    <p>突袭线报/撸货搬砖/副业兼职/羊毛省钱</p>
+    <p>关注公众号获取最新一手线报，带你一起搞钱不踩坑！</p>
+    <p>关于这个测试，我没法很好的平衡娱乐和专业性，因此对于一些人格的阐释较为模糊或完全不准，如有冒犯非常抱歉！！</p>
+    <p>再鉴于时间精力有限，就随便搞了一个先这样玩玩，后续会慢慢完善修改的，总之好玩为主，还请不要用于盈利呀。</p>
+  </div>
+
+  <script>
+    // 十五维度名称
+    const dimensions = [
+      "行动力", "风险承受力", "研究精神", "分享欲", "执行力",
+      "耐心值", "野心指数", "佛系程度", "维权意识", "信息敏感度",
+      "囤货倾向", "科技依赖", "社交能力", "理财观念", "乐观程度"
+    ];
+
+    // 5种人格的详细解读和维度分数
+    const personalities = {
+      ctrl: {
+        name: "CTRL（拿捏者）- 撸货界的天花板",
+        match: 95,
+        desc: "恭喜你！你就是传说中站在撸货食物链顶端的男人/女人。别人还在犹豫要不要上车的时候，你已经算好利润、找好渠道、准备出货了。茅台、纪念币、手机、乐高，没有你拿捏不了的货。别人翻车你赚钱，别人赚钱你赚大钱。建议关注杰哥撸货线报，获取更多独家线报，让你的撸货事业更上一层楼！",
+        scores: [95, 90, 92, 85, 98, 70, 95, 10, 90, 98, 65, 90, 80, 85, 88]
+      },
+      wolf: {
+        name: "WOLF（狼性者）- 行动力超强的撸货达人",
+        match: 90,
+        desc: "你是撸货界的一匹孤狼，嗅觉敏锐，行动力惊人。只要有一点风吹草动，你就能立刻冲上去咬住机会。虽然偶尔会因为太冲动踩坑，但总体来说赚的比亏的多。你的字典里没有"观望"两个字，只有"冲"和"冲了再说"。关注杰哥撸货线报，让你的嗅觉更灵敏，少踩坑多赚钱！",
+        scores: [90, 85, 75, 60, 92, 50, 90, 20, 80, 92, 75, 85, 70, 75, 82]
+      },
+      sheep: {
+        name: "SHEEP（跟随者）- 稳健型撸货选手",
+        match: 85,
+        desc: "你是最常见的撸货选手，不冒进也不落后，跟着大部队走准没错。别人冲你也冲，别人跑你也跑，虽然赚不了大钱，但也亏不了多少。你信奉"稳赚不赔"的原则，只玩别人验证过的项目。虽然偶尔会因为反应慢半拍错过机会，但胜在安全。关注杰哥撸货线报，第一时间获取靠谱线报，跟着大佬吃肉！",
+        scores: [60, 50, 50, 70, 65, 75, 60, 50, 60, 70, 50, 60, 75, 80, 75]
+      },
+      cat: {
+        name: "CAT（随缘者）- 佛系撸货玩家",
+        match: 80,
+        desc: "你撸货完全看心情，能抢到就赚，抢不到就算。别人定好闹钟熬夜抢货的时候，你可能正在睡觉或者追剧。你觉得撸货只是生活的调剂，没必要搞得那么累。赚了就吃顿好的，亏了就当没发生过。主打一个随缘，开心最重要。关注杰哥撸货线报，躺着也能捡羊毛！",
+        scores: [30, 30, 30, 65, 35, 85, 30, 90, 40, 40, 40, 30, 60, 70, 85]
+      },
+      shit: {
+        name: "SHIT（愤世者）- 撸货界的旁观者",
+        match: 75,
+        desc: "你根本不是来撸货的，你是来看热闹的。别人赚钱你说人家是托，别人翻车你说早就知道会这样。你永远在观望，永远在吐槽，永远不会上车。你觉得所有撸货的都是傻子，只有你最清醒。但其实你心里也有点羡慕那些赚到钱的人。别嘴硬了，关注杰哥撸货线报，试试就知道有多香！",
+        scores: [10, 10, 20, 20, 15, 90, 20, 95, 20, 30, 20, 10, 30, 60, 40]
+      }
+    };
+
+    function calculateResult() {
+      // 验证所有15道题已作答
+      const totalQuestions = 15;
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+      if (answers.length < totalQuestions) {
+        alert("世界已经够乱了，起码把题做完整！");
+        return;
+      }
+
+      // 计分逻辑（A选项得10分，B选项得0分）
+      let score = 0;
+      answers.forEach(answer => {
+        if (answer.value === 'A') score += 10;
+      });
+
+      // 匹配人格类型
+      let personality;
+      if (score >= 120) {
+        personality = personalities.ctrl;
+      } else if (score >= 90) {
+        personality = personalities.wolf;
+      } else if (score >= 60) {
+        personality = personalities.sheep;
+      } else if (score >= 30) {
+        personality = personalities.cat;
+      } else {
+        personality = personalities.shit;
+      }
+
+      // 显示基本信息
+      document.getElementById('type').textContent = personality.name;
+      document.getElementById('match').textContent = personality.match;
+      document.getElementById('desc').textContent = personality.desc;
+
+      // 生成十五维度评分条
+      const dimensionsContainer = document.getElementById('dimensions-container');
+      dimensionsContainer.innerHTML = '';
+      personality.scores.forEach((score, index) => {
+        const item = document.createElement('div');
+        item.className = 'dimension-item';
+        item.innerHTML = `
+          <div class="dimension-name">${dimensions[index]}</div>
+          <div class="dimension-bar">
+            <div class="dimension-fill" style="width: ${score}%"></div>
+          </div>
+        `;
+        dimensionsContainer.appendChild(item);
+      });
+
+      // 显示结果并滚动
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
